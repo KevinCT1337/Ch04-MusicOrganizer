@@ -1,4 +1,7 @@
 import java.util.ArrayList;
+import java.util.Random;
+import java.util.Collections;
+
 
 /**
  * A class to hold details of audio tracks.
@@ -15,6 +18,8 @@ public class MusicOrganizer
     private MusicPlayer player;
     // A reader that can read music files and load them as tracks.
     private TrackReader reader;
+    // The random number generator to use
+    private Random randomNumGen;
 
     /**
      * Create a MusicOrganizer
@@ -27,6 +32,7 @@ public class MusicOrganizer
         readLibrary("../audio");
         System.out.println("Music library loaded. " + getNumberOfTracks() + " tracks.");
         System.out.println();
+        randomNumGen = new Random();
     }
     
     /**
@@ -37,6 +43,49 @@ public class MusicOrganizer
     {
         tracks.add(new Track(filename));
     }
+    
+    
+    /**
+     * Picks a track at random from the playlist and plays it
+     * 
+     */
+    public void playRandomTrack()
+    {
+        player.playSample(
+            tracks.get(
+                randomNumGen.nextInt(tracks.size())
+            ).getFilename()
+        );
+    }
+    
+    /**
+     * Shuffles the list of tracks stored and plays them one by one, exactly one time
+     * 
+     */
+    public void playAllSongsAtRandom()
+    {
+        ArrayList<Track> shuffledTracks = new ArrayList<Track>(tracks);
+        Collections.shuffle(shuffledTracks);
+        
+        System.out.println("\nORIGINAL TRACKS:");
+        for (Track originalTrack : tracks) {
+            System.out.println(originalTrack.getTitle());
+        }
+        System.out.println("\nSHUFFLED TRACKS:");
+        for (Track shuffTrack : shuffledTracks) {
+            System.out.println(shuffTrack.getTitle());
+        }
+        
+        for (Track shuffTrack : shuffledTracks) {
+            player.playSample(
+                shuffledTracks.get(
+                    randomNumGen.nextInt(shuffledTracks.size())
+                ).getFilename()
+            );
+        }
+    }
+    
+    
     
     /**
      * Add a track to the collection.
