@@ -76,11 +76,9 @@ public class MusicOrganizer
             System.out.println(shuffTrack.getTitle());
         }
         
-        for (Track shuffTrack : shuffledTracks) {
+        for (Track shuffledTrack : shuffledTracks) {
             player.playSample(
-                shuffledTracks.get(
-                    randomNumGen.nextInt(shuffledTracks.size())
-                ).getFilename()
+                shuffledTrack.getFilename()
             );
         }
     }
